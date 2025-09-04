@@ -1,0 +1,24 @@
+namespace: yash
+replicas: 1
+labels:
+  app: mongodb
+containers:
+  repository: mongo
+  tag: latest
+port: 27071
+env:
+  name: MONGO_INITDB_DATABASE
+  value: "myDatabase"
+
+userprofile:
+  replicas: 2
+  labels:
+    app: userprofile
+  containers:
+    name: usernode-js
+    repository: saiteja2502/userprofileretail
+    tag: latest
+    containerPort: 3130
+
+usernode:
+  type: LoadBalancer

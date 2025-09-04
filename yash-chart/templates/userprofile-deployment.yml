@@ -1,0 +1,44 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Release.Name }}-deployment2
+  namespace: {{ .Values.namespace }}
+spec:
+  replicas: {{ .Values.userprofile.replicas }}
+  selector:
+    matchLabels:
+      app: {{ .Values.userprofile.labels.app }}
+  template:
+    metadata:
+      labels:
+        app: {{ .Values.userprofile.labels.app }}
+    spec:
+      containers:
+      - name: {{ .Values.userprofile.containers.name }}
+        image: "{{ .Values.userprofile.containers.repository }}:{{ .Values.userprofile.containers.tag }}"
+        ports:
+        - containerPort: {{ .Values.userprofile.containers.containerPort }}  # Change to match your app's port
+        env:
+        - name: MONGODB_URI
+          value: "mongodb://mongodb:27017/myDatabase"  # Match this to your MongoDB deployment
+        - name: PORT
+          value: "3130"
+        - name: SESSION_SECRET
+          valueFrom:
+            secretKeyRef:
+              name: yash-retail-secret
+              key: SESSION_SECRET
+        - name: EMAIL_USER
+          valueFrom:
+            secretKeyRef:
+              name: yash-retail-secret
+              key: EMAIL_USER
+        - name: EMAIL_PASS
+          valueFrom:
+            secretKeyRef:
+              name: yash-retail-secret
+              key: EMAIL_PASS
+
+
+
+

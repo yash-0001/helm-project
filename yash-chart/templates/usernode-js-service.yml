@@ -1,0 +1,21 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: usernode-js-service
+  namespace: {{ .Values.namespace }}
+spec:
+  type: {{ .Values.usernode.type }}  # Use NodePort if LoadBalancer is not supported
+  ports:
+    - port: {{ .Values.userprofile.containers.containerPort }}
+      targetPort: {{ .Values.userprofile.containers.containerPort }}
+      protocol: TCP
+  selector:
+    app: {{ .Values.userprofile.labels.app}}
+
+
+
+
+
+
+
+
